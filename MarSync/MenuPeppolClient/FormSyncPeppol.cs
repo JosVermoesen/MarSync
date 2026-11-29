@@ -63,11 +63,11 @@ namespace MarSync.MarioMenu.Actions
 
             if (SharedGlobals.ApiModus == "PRODUCTIE")
             {
-                Text = "MarSync v3.0.4.0";
+                Text = "MarSync v4.0.0.1";
             }
             else
             {
-                Text = "MarSync v3.0.4.0 " + SharedGlobals.ApiModus;
+                Text = "MarSync v4.0.0.1 " + SharedGlobals.ApiModus;
             }
             if (SharedGlobals.AdemicoApiUsedV2)
             {
