@@ -3550,7 +3550,7 @@ namespace MarSync.MarioMenu.Actions
 
                         if (rsSupplier.EOF)
                         {
-                            Console.WriteLine($"SetBuyersBookStatusRS: No supplier found for companyId={companyId}");
+                            Console.WriteLine($"SetBuyersBookStatusRS: Leverancier nog in te voegen voor companyId={companyId}");
                             rsSupplier.Close();
                             return false;
                         }

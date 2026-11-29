@@ -725,7 +725,7 @@ namespace MarSync
                 SharedGlobals.AdemicoUsername = MyApiSecrets.prodUsername;
                 SharedGlobals.AdemicoPassword = MyApiSecrets.prodPassword;
                 SharedGlobals.ApiModus = "PRODUCTIE";
-                SharedGlobals.AdemicoApiUsedV2 = false; // Set to true for PRODUCTIE
+                SharedGlobals.AdemicoApiUsedV2 = true; // Set to false to use V1, true to use V2
             }
             else
             {
