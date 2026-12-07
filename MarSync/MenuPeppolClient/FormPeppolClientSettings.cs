@@ -18,25 +18,25 @@ namespace MarSync.MenuPeppolClient
         {
             InitializeComponent();
         }
-        
+
         private void ButtonValidateToggleTabs_Click(object sender, EventArgs e)
         {
             string guidToggleTabsInput = TextBoxGuidToggleTabsToValidate.Text;
             if (guidToggleTabsInput.Length != 36)
             {
-                MessageBox.Show("De ingegeven GUID is niet correct.\nEen geldige GUID is 36 tekens lang.","Waarschuwing");
+                MessageBox.Show("De ingegeven GUID is niet correct.\nEen geldige GUID is 36 tekens lang.", "Waarschuwing");
                 TextBoxGuidToggleTabsToValidate.Text = "";
                 return;
             }
 
             if (guidToggleTabsInput != MyApiSecrets.guidToggleTabs)
             {
-                MessageBox.Show("De ingegeven GUID komt niet overeen met de verwachte GUID.\nControleer of de GUID correct is.","Waarschuwing");
+                MessageBox.Show("De ingegeven GUID komt niet overeen met de verwachte GUID.\nControleer of de GUID correct is.", "Waarschuwing");
                 TextBoxGuidToggleTabsToValidate.Text = "";
                 return;
             }
             SharedGlobals.UserCanToggleTabs = true;
-            MessageBox.Show("De ingegeven GUID is correct.\nU krijgt toegang tot de TAB pagina's.","Waarschuwing");
+            MessageBox.Show("De ingegeven GUID is correct.\nU krijgt toegang tot de TAB pagina's.", "Waarschuwing");
             Properties.Settings.Default.UserCanToggleTabs = SharedGlobals.UserCanToggleTabs;
             Properties.Settings.Default.Save();
 
@@ -72,19 +72,19 @@ namespace MarSync.MenuPeppolClient
             string guidProdInput = TextBoxProdGuidToValidate.Text;
             if (guidProdInput.Length != 36)
             {
-                MessageBox.Show("De ingegeven Productie GUID is niet correct.\nEen geldige GUID heeft 36 tekens.","Waarschuwing");
+                MessageBox.Show("De ingegeven Productie GUID is niet correct.\nEen geldige GUID heeft 36 tekens.", "Waarschuwing");
                 TextBoxProdGuidToValidate.Text = "";
                 return;
             }
 
             if (guidProdInput != MyApiSecrets.guidProdAccess)
             {
-                MessageBox.Show("De ingegeven Productie GUID komt niet overeen met de verwachte GUID.\nControleer of de GUID correct is.","Waarschuwing");
+                MessageBox.Show("De ingegeven Productie GUID komt niet overeen met de verwachte GUID.\nControleer of de GUID correct is.", "Waarschuwing");
                 TextBoxProdGuidToValidate.Text = "";
                 return;
             }
             SharedGlobals.UserProdGuid = TextBoxProdGuidToValidate.Text;
-            MessageBox.Show("De ingegeven Productie GUID is correct.\nU kan nu aan de slag met Peppol voor marIntegraal.","Informatie");
+            MessageBox.Show("De ingegeven Productie GUID is correct.\nU kan nu aan de slag met Peppol voor marIntegraal.", "Informatie");
             Properties.Settings.Default.ProdGuidToControl = SharedGlobals.UserProdGuid;
             Properties.Settings.Default.PeppolTestMode = false;
             Properties.Settings.Default.Save();
@@ -176,25 +176,25 @@ namespace MarSync.MenuPeppolClient
 
         }
         private void CheckBoxIsAdmin_CheckedChanged(object sender, EventArgs e)
-        {            
+        {
             if (CheckBoxIsAdmin.Checked)
             {
                 TextBoxIsAdminPassword.Visible = true;
                 if (_isAdmin)
                 {
-                    TextBoxIsAdminPassword.Enabled = false;                    
+                    TextBoxIsAdminPassword.Enabled = false;
                     ButtonValidate.Enabled = false;
                     return;
                 }
-                TextBoxIsAdminPassword.Enabled = true;                
+                TextBoxIsAdminPassword.Enabled = true;
                 ButtonValidate.Visible = true;
                 ButtonValidate.Enabled = true;
             }
             else
-            {                
+            {
                 TextBoxIsAdminPassword.Visible = false;
                 ButtonValidate.Visible = false;
-            }            
+            }
         }
 
         private void RadioButtonV2_CheckedChanged(object sender, EventArgs e)
@@ -203,7 +203,8 @@ namespace MarSync.MenuPeppolClient
             {
                 SharedGlobals.AdemicoApiUsedV2 = true;
                 Properties.Settings.Default.Save();
-            } else
+            }
+            else
             {
                 SharedGlobals.AdemicoApiUsedV2 = false;
                 Properties.Settings.Default.Save();

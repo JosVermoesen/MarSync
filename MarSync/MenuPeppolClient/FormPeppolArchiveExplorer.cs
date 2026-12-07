@@ -114,7 +114,7 @@ namespace MarSync.MenuPeppolClient
 
         private string GetQuickInfo(string pathLocation)
         {
-            string documentId = 
+            string documentId =
                 ReadUBLInvoice(
                     filePath: pathLocation,
                     messageBox: false,
@@ -122,12 +122,12 @@ namespace MarSync.MenuPeppolClient
                     justPayRef: false,
                     companyIdDocumentIdAndPayRef: false,
                     quickInfo: true);
-            
+
             return documentId;
         }
 
         private void ButtonXML_Click(object sender, EventArgs e)
-        {            
+        {
             var frm = new FormPeppolViewer();
 
             frm.LoadInvoiceFromFile(SelectedFilePath);

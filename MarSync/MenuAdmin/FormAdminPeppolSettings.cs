@@ -48,7 +48,7 @@ namespace MarSync.MarioMenu.Admin
         private void RadioButtonTestMode_CheckedChanged(object sender, EventArgs e)
         {
             if (RadioButtonTestMode.Checked)
-            {                
+            {
                 MarHelpers.SetApiMode("TESTMODE");
                 Properties.Settings.Default.PeppolTestMode = true;
                 Properties.Settings.Default.Save();
@@ -59,7 +59,7 @@ namespace MarSync.MarioMenu.Admin
         private void RadioButtonProductionMode_CheckedChanged(object sender, EventArgs e)
         {
             if (RadioButtonProductionMode.Checked)
-            {                
+            {
                 MarHelpers.SetApiMode("PRODUCTIE");
                 Properties.Settings.Default.PeppolTestMode = false;
                 Properties.Settings.Default.Save();
@@ -69,7 +69,7 @@ namespace MarSync.MarioMenu.Admin
 
         private void RadioButtonTestMode_Click(object sender, EventArgs e)
         {
-            restartApp  = true;
+            restartApp = true;
             ButtonClose.Text = "Sluiten en Herstarten";
         }
 

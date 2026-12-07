@@ -183,16 +183,18 @@
             // RadioButtonV1
             // 
             this.RadioButtonV1.AutoSize = true;
+            this.RadioButtonV1.Enabled = false;
             this.RadioButtonV1.Location = new System.Drawing.Point(200, 19);
             this.RadioButtonV1.Name = "RadioButtonV1";
             this.RadioButtonV1.Size = new System.Drawing.Size(46, 17);
             this.RadioButtonV1.TabIndex = 0;
             this.RadioButtonV1.TabStop = true;
-            this.RadioButtonV1.Text = "1.13";
+            this.RadioButtonV1.Text = "1.23";
             this.RadioButtonV1.UseVisualStyleBackColor = true;
             // 
             // ButtonClose
             // 
+            this.ButtonClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.ButtonClose.Location = new System.Drawing.Point(284, 31);
             this.ButtonClose.Name = "ButtonClose";
             this.ButtonClose.Size = new System.Drawing.Size(78, 31);
@@ -224,7 +226,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Name = "FormPeppolClientSettings";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "FormSettings";
+            this.Text = "Instellingen Gebruiker";
             this.Load += new System.EventHandler(this.FormPeppolClientSettings_Load);
             this.GroupBoxAPI.ResumeLayout(false);
             this.GroupBoxAPI.PerformLayout();

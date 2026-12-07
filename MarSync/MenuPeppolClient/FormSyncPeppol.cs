@@ -93,6 +93,13 @@ namespace MarSync.MarioMenu.Actions
             InitializeControls();
             ShowOnlyFirstTwoTabs();
             _ = RefreshMonitor(false);
+            Shown += FormSyncPeppol_Shown;
+        }
+
+        private void FormSyncPeppol_Shown(object sender, EventArgs e)
+        {
+            Shown -= FormSyncPeppol_Shown;
+            ButtonCheckConnectivity_Click(this, EventArgs.Empty);
         }
 
         private void ShowOnlyFirstTwoTabs()
@@ -136,10 +143,10 @@ namespace MarSync.MarioMenu.Actions
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
-            else if (valOfVersion < 115024)
+            else if (valOfVersion < 115030)
             {
                 MessageBox.Show(
-                    "Installeer recentere versie van MarIntegraal a.u.b.",
+                    "Installeer bij voorkeur nu of straks een recentere versie van MarIntegraal a.u.b.",
                     "Versie MarIntegraal",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -323,7 +330,7 @@ namespace MarSync.MarioMenu.Actions
             Cursor.Current = Cursors.Default;
 
             if (!withActions)
-                ToolStripStatusLabel.Text = "Klaar! Druk [Esc] om te sluiten.";
+                ToolStripStatusLabel.Text = "Klaar! Binnen Tab Monitor, druk [Esc] om te sluiten.";
 
             Application.DoEvents();
         }
@@ -550,7 +557,7 @@ namespace MarSync.MarioMenu.Actions
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-                ToolStripStatusLabel.Text = "Klaar. Druk [Esc] om te sluiten.";
+                ToolStripStatusLabel.Text = "Klaar! Binnen Tab Monitor, druk [Esc] om te sluiten.";
             }
         }
 
@@ -648,7 +655,7 @@ namespace MarSync.MarioMenu.Actions
             {
                 ToolStripStatusLabel.Text = updated + " " + ComboBoxBuyerOrSeller.Text + " Ondersteunde documenten bijgewerkt met succes.";
                 MessageBox.Show(ComboBoxBuyerOrSeller.Text + "  Ondersteunde documenten bijgewerkt met succes.", "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ToolStripStatusLabel.Text = "Klaar. Druk [Esc] om te sluiten.";
+                ToolStripStatusLabel.Text = "Klaar! Binnen Tab Monitor, druk [Esc] om te sluiten.";
                 DataGridViewNotifications.Visible = false;
             }
             else
@@ -658,7 +665,7 @@ namespace MarSync.MarioMenu.Actions
                 ToolStripStatusLabel.Text = "Er zijn fouten. Klanten met dubbele ondernemingsnummer enz.";
             }
 
-            ToolStripStatusLabel.Text = "Klaar. Druk [Esc] om te sluiten.";
+            ToolStripStatusLabel.Text = "Klaar! Binnen Tab Monitor, druk [Esc] om te sluiten.";
             ButtonTimer.Enabled = true;
             ButtonMyStatusReport.Enabled = true;
 
@@ -1440,7 +1447,7 @@ namespace MarSync.MarioMenu.Actions
 
         private void UpdateCountdownStatus()
         {
-            ToolStripStatusLabel.Text = $"Overgebleven tijd: {FormatSeconds(_countdownSeconds)}";
+            ToolStripStatusLabel.Text = $"Aftelling wachttijd: {FormatSeconds(_countdownSeconds)}";
         }
 
         private string FormatSeconds(int seconds)
@@ -2242,7 +2249,7 @@ namespace MarSync.MarioMenu.Actions
                 }
             }
             await RefreshListPeppolReceive();
-            ToolStripStatusLabel.Text = "Klaar. Druk [Esc] om te sluiten.";
+            ToolStripStatusLabel.Text = "Klaar! Binnen Tab Monitor, druk [Esc] om te sluiten.";
         }
 
         async private Task RefreshListPeppolReceive()
@@ -2298,7 +2305,7 @@ namespace MarSync.MarioMenu.Actions
         async private Task RefreshListPeppolSent()
         {
             LabelTotalInMapOut.Text = "0";
-            
+
             totalInMapOut = 0;
             totalInMapOutSent = 0;
 
@@ -2868,7 +2875,7 @@ namespace MarSync.MarioMenu.Actions
             finally
             {
                 this.Enabled = true;
-                ToolStripStatusLabel.Text = "Klaar! Druk [Esc] om te sluiten.";
+                ToolStripStatusLabel.Text = "Klaar! Binnen Tab Monitor, druk [Esc] om te sluiten.";
             }
         }
 
@@ -3922,7 +3929,7 @@ namespace MarSync.MarioMenu.Actions
         {
             if (string.IsNullOrWhiteSpace(TextBoxTransmissionId.Text) || TextBoxTransmissionId.Text.Length != 32)
             {
-                MessageBox.Show("Breng het transmissie ID van een document in bestaande uit het exact aantal tekens.", "Invoer vereist", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Breng een geldig transmissie ID van een document in, bestaande uit het exact aantal tekens.", "Invoer vereist", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

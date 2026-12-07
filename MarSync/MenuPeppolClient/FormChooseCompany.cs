@@ -10,7 +10,7 @@ using static QRCoder.PayloadGenerator;
 namespace MarSync.MarioMenu.Actions
 {
     public partial class FormChooseCompany : Form
-    {        
+    {
         public FormChooseCompany()
         {
             InitializeComponent();
@@ -29,13 +29,13 @@ namespace MarSync.MarioMenu.Actions
             Close();
         }
         private void ListBoxCompanies_Click(object sender, System.EventArgs e)
-        {           
+        {
             if (ListBoxCompanies.SelectedItem != null)
             {
                 bool forceClose = false;
                 string selectedItem = ListBoxCompanies.SelectedItem.ToString();
                 int separatorPos = selectedItem.IndexOf(" - ");
-                
+
 
                 if (separatorPos > 0)
                 {
@@ -128,7 +128,7 @@ namespace MarSync.MarioMenu.Actions
                                             MessageBoxIcon.Warning);
                             forceClose = true;
                         }
-                    }    
+                    }
 
                     try
                     {
@@ -250,7 +250,7 @@ namespace MarSync.MarioMenu.Actions
                 MessageBox.Show(e.Message);
             }
         }
-        
+
         private void FormChooseCompany_Load(object sender, EventArgs e)
         {
             if (SharedGlobals.ApiModus == "TESTMODE")
@@ -269,7 +269,7 @@ namespace MarSync.MarioMenu.Actions
             {
                 MarHelpers.SetApiMode("TESTMODE");
                 Properties.Settings.Default.PeppolTestMode = true;
-                Properties.Settings.Default.Save();                
+                Properties.Settings.Default.Save();
             }
         }
 
@@ -300,7 +300,7 @@ namespace MarSync.MarioMenu.Actions
         }
 
         private void RadioButtonProductionMode_Click(object sender, EventArgs e)
-        {            
+        {
             Application.Restart();
         }
 
@@ -308,8 +308,8 @@ namespace MarSync.MarioMenu.Actions
         {
             if (e.KeyChar == (char)Keys.Enter)
             {
-                ListBoxCompanies_Click (this, new EventArgs());
+                ListBoxCompanies_Click(this, new EventArgs());
             }
-        }        
+        }
     }
 }

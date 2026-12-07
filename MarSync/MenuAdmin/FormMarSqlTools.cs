@@ -215,7 +215,7 @@ namespace MarSync
                 {
                     cn.Open();
 
-                    int newCustomers    = ExecuteCount(cn, dbKlantenSQLNieuw);
+                    int newCustomers = ExecuteCount(cn, dbKlantenSQLNieuw);
                     int updateCustomers = ExecuteCount(cn, dbKlantenSQLUpdate);
 
                     result += "Nieuwe klanten: " + newCustomers + Environment.NewLine;
@@ -245,10 +245,10 @@ namespace MarSync
                 {
                     cn.Open();
 
-                    int newAccounts      = ExecuteCount(cn, dbRekeningenSQLNieuw);
-                    int updateAccounts   = ExecuteCount(cn, dbRekeningenSQLUpdate);
-                    int newDaybooks      = ExecuteCount(cn, dbJournalenSQLNieuw);
-                    int updateDaybooks   = ExecuteCount(cn, dbJournalenSQLUpdate);
+                    int newAccounts = ExecuteCount(cn, dbRekeningenSQLNieuw);
+                    int updateAccounts = ExecuteCount(cn, dbRekeningenSQLUpdate);
+                    int newDaybooks = ExecuteCount(cn, dbJournalenSQLNieuw);
+                    int updateDaybooks = ExecuteCount(cn, dbJournalenSQLUpdate);
 
                     result += "Nieuwe rekeningen: " + newAccounts + Environment.NewLine;
                     result += "Update rekeningen: " + updateAccounts + Environment.NewLine + Environment.NewLine;
@@ -298,8 +298,8 @@ namespace MarSync
 
         private void BtnCheckLocalSqlServer_Click(object sender, EventArgs e)
         {
-            SharedGlobals.LocalSQLSetting2025 = tbLocalConnectionstring.Text;            
-            Properties.Settings.Default.LocalSQLSetting2025 = SharedGlobals.LocalSQLSetting2025;            
+            SharedGlobals.LocalSQLSetting2025 = tbLocalConnectionstring.Text;
+            Properties.Settings.Default.LocalSQLSetting2025 = SharedGlobals.LocalSQLSetting2025;
             Properties.Settings.Default.Save();
         }
 
@@ -353,10 +353,10 @@ namespace MarSync
                 {
                     cn.Open();
 
-                    int newSuppliers        = ExecuteCount(cn, dbLeveranciersSQLNieuw);
-                    int updateSuppliers     = ExecuteCount(cn, dbLeveranciersSQLUpdate);
+                    int newSuppliers = ExecuteCount(cn, dbLeveranciersSQLNieuw);
+                    int updateSuppliers = ExecuteCount(cn, dbLeveranciersSQLUpdate);
                     int newSupplierInvoices = ExecuteCount(cn, dbSupplierInvoicesSQLnieuw);
-                    int updateSupInvoices   = ExecuteCount(cn, dbSupplierInvoicesSQLUpdate);
+                    int updateSupInvoices = ExecuteCount(cn, dbSupplierInvoicesSQLUpdate);
 
                     result += "Nieuwe leveranciers: " + newSuppliers + Environment.NewLine;
                     result += "Update leveranciers " + updateSuppliers + Environment.NewLine + Environment.NewLine;
@@ -596,9 +596,9 @@ namespace MarSync
                 {
                     cn.Open();
 
-                    int newContracts      = ExecuteCount(cn, dbContractenSQLnieuw);
-                    int updateContracts   = ExecuteCount(cn, dbContractenSQLUpdate);
-                    int newCustInvoices   = ExecuteCount(cn, dbCustomerInvoicesSQLnieuw);
+                    int newContracts = ExecuteCount(cn, dbContractenSQLnieuw);
+                    int updateContracts = ExecuteCount(cn, dbContractenSQLUpdate);
+                    int newCustInvoices = ExecuteCount(cn, dbCustomerInvoicesSQLnieuw);
                     int updateCustInvoices = ExecuteCount(cn, dbCustomerInvoicesSQLUpdate);
 
                     result += "Nieuwe contracten: " + newContracts + Environment.NewLine;
@@ -652,7 +652,7 @@ namespace MarSync
             ToolStripStatusLabel.Text = "Ready";
             StatusStrip.Refresh();
         }
-        
+
         private void ButtonClose_Click(object sender, EventArgs e)
         {
             Close();
