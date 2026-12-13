@@ -47,6 +47,8 @@
             AdemicoUsername = "";
             AdemicoPassword = "";
 
+            InformSupport = true;
+
             MdvSettings2025 = "";
             LocalSQLSetting2025 = "";
             HostedSQLSetting2025 = "";
@@ -55,10 +57,11 @@
 
             NotificationsSenderALL = "";
             NotificationsReceiverALL = "";
-
+                        
             NotificationsServerALL = "";
+            
         } // default values
-        public static string AccountingContactPerson { get; set; } // default values
+        public static string AccountingContactPerson { get; set; } // default values        
         public static string AccountingContactEmailAddress { get; set; } // default values
         public static string AccountingReference { get; set; } // default values
         public static string NotificationsServerALL { get; set; } // default values
@@ -79,6 +82,7 @@
         public static string AdemicoAccessToken { get; set; } = "";
         public static string AdemicoUsername { get; set; } = "";
         public static string AdemicoPassword { get; set; } = "";
+        public static bool InformSupport { get; set; } // default values
 
         public static string CloudCompanyPeppolArchiveLocation { get; set; } = ""; // default values
         public static string MarntCloudMarioLocation { get; set; } = ""; // default values

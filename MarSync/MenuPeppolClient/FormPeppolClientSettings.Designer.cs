@@ -44,12 +44,13 @@
             this.RadioButtonV2 = new System.Windows.Forms.RadioButton();
             this.RadioButtonV1 = new System.Windows.Forms.RadioButton();
             this.ButtonClose = new System.Windows.Forms.Button();
+            this.CheckBoxInformSupport = new System.Windows.Forms.CheckBox();
             this.GroupBoxAPI.SuspendLayout();
             this.SuspendLayout();
             // 
             // ButtonValidateToggleTabs
             // 
-            this.ButtonValidateToggleTabs.Location = new System.Drawing.Point(281, 186);
+            this.ButtonValidateToggleTabs.Location = new System.Drawing.Point(284, 124);
             this.ButtonValidateToggleTabs.Name = "ButtonValidateToggleTabs";
             this.ButtonValidateToggleTabs.Size = new System.Drawing.Size(81, 31);
             this.ButtonValidateToggleTabs.TabIndex = 41;
@@ -59,7 +60,7 @@
             // 
             // TextBoxGuidToggleTabsToValidate
             // 
-            this.TextBoxGuidToggleTabsToValidate.Location = new System.Drawing.Point(9, 186);
+            this.TextBoxGuidToggleTabsToValidate.Location = new System.Drawing.Point(12, 124);
             this.TextBoxGuidToggleTabsToValidate.Name = "TextBoxGuidToggleTabsToValidate";
             this.TextBoxGuidToggleTabsToValidate.Size = new System.Drawing.Size(269, 20);
             this.TextBoxGuidToggleTabsToValidate.TabIndex = 40;
@@ -67,7 +68,7 @@
             // LabelToggleTabs
             // 
             this.LabelToggleTabs.AutoSize = true;
-            this.LabelToggleTabs.Location = new System.Drawing.Point(9, 170);
+            this.LabelToggleTabs.Location = new System.Drawing.Point(12, 108);
             this.LabelToggleTabs.Name = "LabelToggleTabs";
             this.LabelToggleTabs.Size = new System.Drawing.Size(142, 13);
             this.LabelToggleTabs.TabIndex = 39;
@@ -75,7 +76,7 @@
             // 
             // ButtonValidateProdGuid
             // 
-            this.ButtonValidateProdGuid.Location = new System.Drawing.Point(281, 139);
+            this.ButtonValidateProdGuid.Location = new System.Drawing.Point(284, 77);
             this.ButtonValidateProdGuid.Name = "ButtonValidateProdGuid";
             this.ButtonValidateProdGuid.Size = new System.Drawing.Size(81, 31);
             this.ButtonValidateProdGuid.TabIndex = 38;
@@ -85,7 +86,7 @@
             // 
             // TextBoxProdGuidToValidate
             // 
-            this.TextBoxProdGuidToValidate.Location = new System.Drawing.Point(12, 139);
+            this.TextBoxProdGuidToValidate.Location = new System.Drawing.Point(15, 77);
             this.TextBoxProdGuidToValidate.Name = "TextBoxProdGuidToValidate";
             this.TextBoxProdGuidToValidate.Size = new System.Drawing.Size(266, 20);
             this.TextBoxProdGuidToValidate.TabIndex = 37;
@@ -93,7 +94,7 @@
             // LabelProdGuid
             // 
             this.LabelProdGuid.AutoSize = true;
-            this.LabelProdGuid.Location = new System.Drawing.Point(9, 123);
+            this.LabelProdGuid.Location = new System.Drawing.Point(12, 61);
             this.LabelProdGuid.Name = "LabelProdGuid";
             this.LabelProdGuid.Size = new System.Drawing.Size(130, 13);
             this.LabelProdGuid.TabIndex = 36;
@@ -101,7 +102,7 @@
             // 
             // ButtonValidateTestGuid
             // 
-            this.ButtonValidateTestGuid.Location = new System.Drawing.Point(281, 90);
+            this.ButtonValidateTestGuid.Location = new System.Drawing.Point(284, 28);
             this.ButtonValidateTestGuid.Name = "ButtonValidateTestGuid";
             this.ButtonValidateTestGuid.Size = new System.Drawing.Size(81, 30);
             this.ButtonValidateTestGuid.TabIndex = 35;
@@ -111,7 +112,7 @@
             // 
             // TextBoxTestGuidToValidate
             // 
-            this.TextBoxTestGuidToValidate.Location = new System.Drawing.Point(9, 90);
+            this.TextBoxTestGuidToValidate.Location = new System.Drawing.Point(12, 28);
             this.TextBoxTestGuidToValidate.Name = "TextBoxTestGuidToValidate";
             this.TextBoxTestGuidToValidate.Size = new System.Drawing.Size(266, 20);
             this.TextBoxTestGuidToValidate.TabIndex = 34;
@@ -119,7 +120,7 @@
             // LabelTestGuid
             // 
             this.LabelTestGuid.AutoSize = true;
-            this.LabelTestGuid.Location = new System.Drawing.Point(12, 73);
+            this.LabelTestGuid.Location = new System.Drawing.Point(15, 11);
             this.LabelTestGuid.Name = "LabelTestGuid";
             this.LabelTestGuid.Size = new System.Drawing.Size(103, 13);
             this.LabelTestGuid.TabIndex = 33;
@@ -127,9 +128,9 @@
             // 
             // ButtonValidate
             // 
-            this.ButtonValidate.Location = new System.Drawing.Point(284, 239);
+            this.ButtonValidate.Location = new System.Drawing.Point(284, 177);
             this.ButtonValidate.Name = "ButtonValidate";
-            this.ButtonValidate.Size = new System.Drawing.Size(74, 24);
+            this.ButtonValidate.Size = new System.Drawing.Size(81, 24);
             this.ButtonValidate.TabIndex = 44;
             this.ButtonValidate.Text = "Valideren";
             this.ButtonValidate.UseVisualStyleBackColor = true;
@@ -138,7 +139,7 @@
             // 
             // TextBoxIsAdminPassword
             // 
-            this.TextBoxIsAdminPassword.Location = new System.Drawing.Point(9, 239);
+            this.TextBoxIsAdminPassword.Location = new System.Drawing.Point(12, 177);
             this.TextBoxIsAdminPassword.Name = "TextBoxIsAdminPassword";
             this.TextBoxIsAdminPassword.PasswordChar = '*';
             this.TextBoxIsAdminPassword.Size = new System.Drawing.Size(269, 20);
@@ -148,7 +149,7 @@
             // CheckBoxIsAdmin
             // 
             this.CheckBoxIsAdmin.AutoSize = true;
-            this.CheckBoxIsAdmin.Location = new System.Drawing.Point(9, 217);
+            this.CheckBoxIsAdmin.Location = new System.Drawing.Point(12, 155);
             this.CheckBoxIsAdmin.Name = "CheckBoxIsAdmin";
             this.CheckBoxIsAdmin.Size = new System.Drawing.Size(133, 17);
             this.CheckBoxIsAdmin.TabIndex = 42;
@@ -161,7 +162,7 @@
             this.GroupBoxAPI.Controls.Add(this.RadioButtonV2);
             this.GroupBoxAPI.Controls.Add(this.RadioButtonV1);
             this.GroupBoxAPI.Enabled = false;
-            this.GroupBoxAPI.Location = new System.Drawing.Point(15, 12);
+            this.GroupBoxAPI.Location = new System.Drawing.Point(9, 280);
             this.GroupBoxAPI.Name = "GroupBoxAPI";
             this.GroupBoxAPI.Size = new System.Drawing.Size(263, 50);
             this.GroupBoxAPI.TabIndex = 45;
@@ -195,20 +196,34 @@
             // ButtonClose
             // 
             this.ButtonClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.ButtonClose.Location = new System.Drawing.Point(284, 31);
+            this.ButtonClose.Location = new System.Drawing.Point(284, 214);
             this.ButtonClose.Name = "ButtonClose";
-            this.ButtonClose.Size = new System.Drawing.Size(78, 31);
+            this.ButtonClose.Size = new System.Drawing.Size(81, 31);
             this.ButtonClose.TabIndex = 46;
             this.ButtonClose.Text = "Sluiten";
             this.ButtonClose.UseVisualStyleBackColor = true;
             this.ButtonClose.Click += new System.EventHandler(this.ButtonClose_Click);
+            // 
+            // CheckBoxInformSupport
+            // 
+            this.CheckBoxInformSupport.AutoSize = true;
+            this.CheckBoxInformSupport.Checked = true;
+            this.CheckBoxInformSupport.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.CheckBoxInformSupport.Location = new System.Drawing.Point(12, 214);
+            this.CheckBoxInformSupport.Name = "CheckBoxInformSupport";
+            this.CheckBoxInformSupport.Size = new System.Drawing.Size(219, 17);
+            this.CheckBoxInformSupport.TabIndex = 47;
+            this.CheckBoxInformSupport.Text = "support@vsoft.be informeren bij backups";
+            this.CheckBoxInformSupport.UseVisualStyleBackColor = true;
+            this.CheckBoxInformSupport.CheckedChanged += new System.EventHandler(this.CheckBoxInformSupport_CheckedChanged);
             // 
             // FormPeppolClientSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.ButtonClose;
-            this.ClientSize = new System.Drawing.Size(376, 275);
+            this.ClientSize = new System.Drawing.Size(376, 260);
+            this.Controls.Add(this.CheckBoxInformSupport);
             this.Controls.Add(this.ButtonClose);
             this.Controls.Add(this.GroupBoxAPI);
             this.Controls.Add(this.ButtonValidate);
@@ -252,5 +267,6 @@
         private System.Windows.Forms.RadioButton RadioButtonV2;
         private System.Windows.Forms.RadioButton RadioButtonV1;
         private System.Windows.Forms.Button ButtonClose;
+        private System.Windows.Forms.CheckBox CheckBoxInformSupport;
     }
 }

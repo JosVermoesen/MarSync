@@ -174,6 +174,14 @@ namespace MarSync.MenuPeppolClient
                 ButtonValidateToggleTabs.Enabled = false;
             }
 
+            if (SharedGlobals.InformSupport)
+            {
+                CheckBoxInformSupport.Checked = true;
+            }
+            else
+            {
+                CheckBoxInformSupport.Checked = false;
+            }
         }
         private void CheckBoxIsAdmin_CheckedChanged(object sender, EventArgs e)
         {
@@ -214,6 +222,23 @@ namespace MarSync.MenuPeppolClient
         private void ButtonClose_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void CheckBoxInformSupport_CheckedChanged(object sender, EventArgs e)
+        {
+            if (CheckBoxInformSupport.Checked)
+            {
+                SharedGlobals.InformSupport = true;
+                Properties.Settings.Default.InformSupport = true;
+                Properties.Settings.Default.Save();
+            }
+            else
+            {
+                SharedGlobals.InformSupport = false;
+                Properties.Settings.Default.InformSupport = false;
+                Properties.Settings.Default.Save();
+            }
+
         }
     }
 }

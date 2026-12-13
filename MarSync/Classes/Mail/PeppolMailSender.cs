@@ -130,6 +130,83 @@ namespace Vsoft.Mail
                 return "ERROR sending mail: " + ex.Message;
             }
         }
+
+        public static string SendZipFolderToCloudDriveSuccessMail(
+            string smtpServer,
+            int smtpPort,
+            bool enableSsl,
+            string smtpUser,
+            string smtpPassword,
+            string fromEmail,
+            string fromName,
+            string vsoftAdminEmail,
+            string vsoftAdminName,
+            string sourceFolderPath,
+            string cloudFolderPath,
+            string zipResult,
+            string apiModus,
+            Action<string> log = null)
+        {
+            try
+            {
+                log?.Invoke("Start sending ZipFolderToCloudDrive success mail...");
+
+                if (!IsValidEmail(fromEmail))
+                {
+                    return "Ongeldig e-mailadres bedrijf: " + fromEmail;
+                }
+
+                if (!IsValidEmail(vsoftAdminEmail))
+                {
+                    return "Ongeldig e-mailadres Vsoft admin: " + vsoftAdminEmail;
+                }
+
+                try
+                {
+                    var message = new MimeMessage();
+                    message.From.Add(new MailboxAddress(fromName, fromEmail));
+
+                    message.To.Add(new MailboxAddress(fromName, fromEmail));
+                    if (!string.Equals(fromEmail, vsoftAdminEmail, StringComparison.OrdinalIgnoreCase))
+                    {
+                        message.To.Add(new MailboxAddress(vsoftAdminName, vsoftAdminEmail));
+                    }
+
+                    message.Subject = "Bevestiging ZIP naar Marnt Cloud in " + apiModus;
+
+                    var multipart = new Multipart("mixed");
+                    var body = new TextPart("html")
+                    {
+                        Text = BuildZipSuccessHtmlBody(fromName, sourceFolderPath, cloudFolderPath, zipResult)
+                    };
+                    multipart.Add(body);
+
+                    message.Body = multipart;
+
+                    using (var mailClient = new MailKit.Net.Smtp.SmtpClient())
+                    {
+                        mailClient.Connect(smtpServer, smtpPort, enableSsl);
+                        mailClient.Authenticate(smtpUser, smtpPassword);
+                        mailClient.Send(message);
+                        mailClient.Disconnect(true);
+                    }
+
+                    log?.Invoke("Mail sent successfully (MailKit).");
+                    return "Mail sent successfully";
+                }
+                catch (Exception ex)
+                {
+                    log?.Invoke("MailKit ERROR: " + ex.Message);
+                    return "ERROR sending mail: " + ex.Message;
+                }
+            }
+            catch (Exception ex)
+            {
+                log?.Invoke("ERROR sending mail: " + ex.Message);
+                return "ERROR sending mail: " + ex.Message;
+            }
+        }
+
         /// <summary>
         /// Verstuur wekelijkse Peppol-documenten naar de accountant.
         /// </summary>
@@ -425,6 +502,32 @@ $@"<p>Beste {accountantName},</p>
         <p>Met vriendelijke groeten,<br>
         <strong>{senderName}</strong><br>
         {senderEmail}</p>";
+        }
+
+        private static string BuildZipSuccessHtmlBody(
+            string companyName,
+            string sourceFolderPath,
+            string cloudFolderPath,
+            string zipResult)
+        {
+            string encodedSourceFolderPath = WebUtility.HtmlEncode(sourceFolderPath ?? string.Empty);
+            string encodedCloudFolderPath = WebUtility.HtmlEncode(cloudFolderPath ?? string.Empty);
+            string encodedZipResult = WebUtility.HtmlEncode(zipResult ?? string.Empty);
+
+            return
+$@"<p>Beste {companyName},</p>
+
+        <p>De map werd met succes gezipt naar Marnt Cloud.</p>
+
+        <ul>
+          <li><strong>Bronmap:</strong> {encodedSourceFolderPath}</li>
+          <li><strong>Doelmap:</strong> {encodedCloudFolderPath}</li>
+          <li><strong>Resultaat:</strong> {encodedZipResult}</li>
+          <li><strong>Tijdstip:</strong> {DateTime.Now:dd/MM/yyyy HH:mm:ss}</li>
+        </ul>
+
+        <p>Met vriendelijke groeten,<br>
+        <strong>MarSync</strong></p>";
         }
 
         private static string BuildBadRequestHtmlBody(

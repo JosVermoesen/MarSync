@@ -11,6 +11,7 @@ using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 using MarSync.MenuPeppolClient;
+using Vsoft.Mail;
 
 namespace MarSync
 {
@@ -60,6 +61,15 @@ namespace MarSync
                 this.Left = Properties.Settings.Default.MainLeft;
                 this.Width = Properties.Settings.Default.MainWidth;
                 this.Height = Properties.Settings.Default.MainHeight;
+            }
+
+            if (Properties.Settings.Default.InformSupport)
+            {
+                SharedGlobals.InformSupport = true;
+            }
+            else
+            {
+                SharedGlobals.InformSupport = false;
             }
 
             if (Properties.Settings.Default.TestGuidToControl == MyApiSecrets.guidTestAccess)
@@ -331,10 +341,13 @@ namespace MarSync
 
             string sourceFolderPath = SharedGlobals.MimDataLocation + "\\" + SharedGlobals.ActiveCompany;
             string cloudFolderPath = SharedGlobals.MarntCLoudArchiveLocation + "\\" + SharedGlobals.ActiveCompany; ;
+            string informSupportMessage = SharedGlobals.InformSupport ? "support@vsoft.be wordt geïnformeerd." : "support@vsoft.be wordt niet geïnformeerd.";
 
             string confirmMessage = "Weet u zeker dat u bedrijf " + SharedGlobals.ActiveCompany + " wilt zippen naar Marnt Cloud?\n\n" +
                 "De map wordt gezipt naar:\n" + cloudFolderPath + "\n\n" +
-                "De naam van het zip-bestand is: " + SharedGlobals.ActiveCompany + "{Datum:Uur}.zip";
+                informSupportMessage + "\n\n" +
+                "De naam van het zip-bestand wordt: " + SharedGlobals.ActiveCompany + "{Datum:Uur}.zip";
+
             var confirmResult = MessageBox.Show(confirmMessage, "Bevestig zip naar Marnt Cloud", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirmResult == DialogResult.No) return;
 
@@ -346,6 +359,37 @@ namespace MarSync
                 Application.DoEvents();
 
                 string zipResult = MarDataFilesHelper.ZipFolderToCloudDrive(sourceFolderPath, cloudFolderPath);
+
+                if (SharedGlobals.InformSupport)
+                {
+                    string sendConfirmationMail =
+                    PeppolMailSender.SendZipFolderToCloudDriveSuccessMail(
+                        smtpServer: MyApiSecrets.smtpServer,
+                        smtpPort: MyApiSecrets.smtpPort,
+                        enableSsl: MyApiSecrets.smtpUseSsl,
+                        smtpUser: MyApiSecrets.smtpUsername,
+                        smtpPassword: MyApiSecrets.smtpPassword,
+                        fromEmail: SharedGlobals.CompanyEmailAddress,
+                        fromName: SharedGlobals.CompanyName,
+                        vsoftAdminEmail: MyApiSecrets.marSyncAdminEmail,
+                        vsoftAdminName: MyApiSecrets.marSyncAdminName,
+                        sourceFolderPath: sourceFolderPath,
+                        cloudFolderPath: cloudFolderPath,
+                        zipResult: zipResult,
+                        apiModus: SharedGlobals.ApiModus,
+                        log: Console.WriteLine
+                    );
+
+                    if (sendConfirmationMail.StartsWith("ERROR", StringComparison.OrdinalIgnoreCase) ||
+                        sendConfirmationMail.StartsWith("Ongeldig", StringComparison.OrdinalIgnoreCase))
+                    {
+                        ToolStripStatusLabel.Text = "Zip gelukt, maar bevestigingsmail verzenden is mislukt.";
+                    }
+                    else
+                    {
+                        ToolStripStatusLabel.Text = "Zip gelukt, bevestigingsmail werd verzonden.";
+                    }
+                }
 
                 var answer = MessageBox.Show(
                     zipResult + " met succes.\n\nFolder openen?", "Zip naar Marnt Cloud",

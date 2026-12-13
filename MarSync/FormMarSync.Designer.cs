@@ -83,53 +83,53 @@
             // MenuItemUserSettings
             // 
             this.MenuItemUserSettings.Name = "MenuItemUserSettings";
-            this.MenuItemUserSettings.Size = new System.Drawing.Size(189, 22);
+            this.MenuItemUserSettings.Size = new System.Drawing.Size(271, 22);
             this.MenuItemUserSettings.Text = "Bedrijf Activeren";
             this.MenuItemUserSettings.Click += new System.EventHandler(this.MenuItemUserSettings_Click);
             // 
             // MenuItemZipCompany
             // 
             this.MenuItemZipCompany.Name = "MenuItemZipCompany";
-            this.MenuItemZipCompany.Size = new System.Drawing.Size(189, 22);
-            this.MenuItemZipCompany.Text = "Actief Bedrijf Zippen";
+            this.MenuItemZipCompany.Size = new System.Drawing.Size(271, 22);
+            this.MenuItemZipCompany.Text = "Actief Bedrijf data-{LocalFirst} Zippen";
             this.MenuItemZipCompany.Click += new System.EventHandler(this.MenuItemZipCompany_Click);
             // 
             // MenuItemPeppolActions
             // 
             this.MenuItemPeppolActions.Name = "MenuItemPeppolActions";
-            this.MenuItemPeppolActions.Size = new System.Drawing.Size(189, 22);
+            this.MenuItemPeppolActions.Size = new System.Drawing.Size(271, 22);
             this.MenuItemPeppolActions.Text = "Peppol Sync";
             this.MenuItemPeppolActions.Click += new System.EventHandler(this.MenuItemPeppolActions_Click);
             // 
             // MenuItemPepolArchive
             // 
             this.MenuItemPepolArchive.Name = "MenuItemPepolArchive";
-            this.MenuItemPepolArchive.Size = new System.Drawing.Size(189, 22);
+            this.MenuItemPepolArchive.Size = new System.Drawing.Size(271, 22);
             this.MenuItemPepolArchive.Text = "Peppol Bedrijfsarchief";
             this.MenuItemPepolArchive.Click += new System.EventHandler(this.MenuItemPepolArchive_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(186, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(268, 6);
             // 
             // MenuItemPeppolClientSettings
             // 
             this.MenuItemPeppolClientSettings.Name = "MenuItemPeppolClientSettings";
-            this.MenuItemPeppolClientSettings.Size = new System.Drawing.Size(189, 22);
+            this.MenuItemPeppolClientSettings.Size = new System.Drawing.Size(271, 22);
             this.MenuItemPeppolClientSettings.Text = "Instellingen";
             this.MenuItemPeppolClientSettings.Click += new System.EventHandler(this.MenuItemPeppolClientSettings_Click);
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(186, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(268, 6);
             // 
             // MenuItemCloseApp
             // 
             this.MenuItemCloseApp.Name = "MenuItemCloseApp";
             this.MenuItemCloseApp.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.F4)));
-            this.MenuItemCloseApp.Size = new System.Drawing.Size(189, 22);
+            this.MenuItemCloseApp.Size = new System.Drawing.Size(271, 22);
             this.MenuItemCloseApp.Text = "Afsluiten";
             this.MenuItemCloseApp.Click += new System.EventHandler(this.MenuItemCloseApp_Click);
             // 

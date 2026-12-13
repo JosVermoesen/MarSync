@@ -214,5 +214,17 @@ namespace MarSync.Properties {
                 this["LastSelectedCompany"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool InformSupport {
+            get {
+                return ((bool)(this["InformSupport"]));
+            }
+            set {
+                this["InformSupport"] = value;
+            }
+        }
     }
 }

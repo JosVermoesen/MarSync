@@ -311,8 +311,8 @@ namespace MarSync.MarioMenu.Actions
                 }
                 else
                 {
-                    // Even if no documents to process, update the label to show current count
-                    LabelTotalInMapOutSentConfirmed.Text = totalInMapOutSentConfirmed.ToString();
+                    // No outgoing XML files remain, so no confirmed outgoing documents remain either.
+                    LabelTotalInMapOutSentConfirmed.Text = "0";
                 }
             }
 
@@ -1839,15 +1839,21 @@ namespace MarSync.MarioMenu.Actions
             }
             totalInMapOutSentConfirmed = localTotalOutSentConfirmed;
             totalInMapOutAcceptedOrRejected = localTotalInMapOutAcceptedOrRejected;
-            // Show documents that were successfully sent to Peppol (have transmissionId)
-            LabelTotalInMapOutSentConfirmed.Text = totalInMapOutSent.ToString();
+
+            // Rebuild both totals from the outgoing folder after notifications and documents may have been removed.
             await RefreshListPeppolSent();
-            if (LabelTotalInMapOut.Text == "0")
+            if (totalInMapOut == 0)
             {
-                // Do something if the total is 0
                 LabelTotalInMapOutSent.Text = "0";
                 LabelTotalInMapOutSentConfirmed.Text = "0";
-
+                totalInMapOutSent = 0;
+                totalInMapOutSentConfirmed = 0;
+            }
+            else
+            {
+                LabelTotalInMapOutSent.Text = totalInMapOutSent.ToString();
+                LabelTotalInMapOutSentConfirmed.Text = totalInMapOutSent.ToString();
+                totalInMapOutSentConfirmed = totalInMapOutSent;
             }
         }
 
