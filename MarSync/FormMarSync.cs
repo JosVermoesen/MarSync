@@ -270,6 +270,11 @@ namespace MarSync
             var form = new FormSyncPeppol();
             form.ShowDialog(this);
             Show();
+
+            if (form.StartZipBackupAfterClose)
+            {
+                StartZipCompanyBackupForActiveCompany(showConfirmationPrompt: false);
+            }
         }
 
         private void MenuItemPeppolTesting_Click(object sender, EventArgs e)
@@ -314,6 +319,11 @@ namespace MarSync
 
         private void MenuItemZipCompany_Click(object sender, EventArgs e)
         {
+            StartZipCompanyBackupForActiveCompany(showConfirmationPrompt: true);
+        }
+
+        public void StartZipCompanyBackupForActiveCompany(bool showConfirmationPrompt = true)
+        {
             if (SharedGlobals.ActiveCompany == "")
             {
                 MessageBox.Show("Eerst een bedrijf activeren a.u.b.", "Kies eerst een bedrijf", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -343,13 +353,15 @@ namespace MarSync
             string cloudFolderPath = SharedGlobals.MarntCLoudArchiveLocation + "\\" + SharedGlobals.ActiveCompany; ;
             string informSupportMessage = SharedGlobals.InformSupport ? "support@vsoft.be wordt geïnformeerd." : "support@vsoft.be wordt niet geïnformeerd.";
 
-            string confirmMessage = "Weet u zeker dat u bedrijf " + SharedGlobals.ActiveCompany + " wilt zippen naar Marnt Cloud?\n\n" +
-                "De map wordt gezipt naar:\n" + cloudFolderPath + "\n\n" +
-                informSupportMessage + "\n\n" +
-                "De naam van het zip-bestand wordt: " + SharedGlobals.ActiveCompany + "{Datum:Uur}.zip";
+            if (showConfirmationPrompt)
+            {
+                string confirmMessage = "Weet u zeker dat u bedrijf " + SharedGlobals.ActiveCompany + " wilt zippen naar Marnt Cloud?\n\n" +
+                    "De map wordt gezipt naar:\n" + cloudFolderPath + "\n\n" +
+                    informSupportMessage + "\n(U kan dit wijzigen via submenu Instellingen.)";
 
-            var confirmResult = MessageBox.Show(confirmMessage, "Bevestig zip naar Marnt Cloud", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (confirmResult == DialogResult.No) return;
+                var confirmResult = MessageBox.Show(confirmMessage, "Bevestig zip naar Marnt Cloud", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (confirmResult == DialogResult.No) return;
+            }
 
             try
             {

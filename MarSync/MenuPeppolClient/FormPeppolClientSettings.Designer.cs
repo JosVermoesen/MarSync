@@ -209,11 +209,11 @@
             this.CheckBoxInformSupport.AutoSize = true;
             this.CheckBoxInformSupport.Checked = true;
             this.CheckBoxInformSupport.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.CheckBoxInformSupport.Location = new System.Drawing.Point(12, 214);
+            this.CheckBoxInformSupport.Location = new System.Drawing.Point(12, 222);
             this.CheckBoxInformSupport.Name = "CheckBoxInformSupport";
-            this.CheckBoxInformSupport.Size = new System.Drawing.Size(219, 17);
+            this.CheckBoxInformSupport.Size = new System.Drawing.Size(253, 17);
             this.CheckBoxInformSupport.TabIndex = 47;
-            this.CheckBoxInformSupport.Text = "support@vsoft.be informeren bij backups";
+            this.CheckBoxInformSupport.Text = "Beheerder en Vsoft 1985 informeren bij backups";
             this.CheckBoxInformSupport.UseVisualStyleBackColor = true;
             this.CheckBoxInformSupport.CheckedChanged += new System.EventHandler(this.CheckBoxInformSupport_CheckedChanged);
             // 

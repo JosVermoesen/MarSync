@@ -49,6 +49,7 @@ namespace MarSync.MarioMenu.Actions
 
         public bool firstCycle = false;
         public bool badRequestsOccurred = false;
+        public bool StartZipBackupAfterClose { get; private set; }
 
         public FormSyncPeppol()
         {
@@ -63,11 +64,11 @@ namespace MarSync.MarioMenu.Actions
 
             if (SharedGlobals.ApiModus == "PRODUCTIE")
             {
-                Text = "MarSync v4.0.0.1";
+                Text = "MarSync v4.0.0.4";
             }
             else
             {
-                Text = "MarSync v4.0.0.1 " + SharedGlobals.ApiModus;
+                Text = "MarSync v4.0.0.4 " + SharedGlobals.ApiModus;
             }
             if (SharedGlobals.AdemicoApiUsedV2)
             {
@@ -563,6 +564,15 @@ namespace MarSync.MarioMenu.Actions
 
         private void ButtonClose_Click(object sender, EventArgs e)
         {
+            var confirmResult = MessageBox.Show(
+                "Wilt u nu een zip backup starten voor dit actieve bedrijf?\n\n" +
+                "Backups wekelijks, maandelijks of na belangrijke wijzigingen worden sterk aanbevolen",
+                "Zip backup starten",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+
+            StartZipBackupAfterClose = confirmResult == DialogResult.Yes;
             Close();
         }
 
@@ -3273,7 +3283,7 @@ namespace MarSync.MarioMenu.Actions
 
                             // Clear transient/invalid states
                             if (!string.IsNullOrEmpty(fieldValue) &&
-                                (fieldValue.Contains("VALIDATION_ERROR") || fieldValue.Contains("SCHEDULED")))
+                                (fieldValue.Contains("VALIDATION_ERROR") || fieldValue.Contains("LEGAL_ENTITY_ERROR") || fieldValue.Contains("SCHEDULED")))
                             {
                                 fieldValue = string.Empty;
 

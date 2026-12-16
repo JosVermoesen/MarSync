@@ -172,7 +172,7 @@ namespace Vsoft.Mail
                         message.To.Add(new MailboxAddress(vsoftAdminName, vsoftAdminEmail));
                     }
 
-                    message.Subject = "Bevestiging ZIP naar Marnt Cloud in " + apiModus;
+                    message.Subject = $@"{DateTime.Now:dd/MM/yyyy HH:mm:ss} bevestiging ZIP naar Marnt Cloud in " + apiModus;
 
                     var multipart = new Multipart("mixed");
                     var body = new TextPart("html")
@@ -515,19 +515,20 @@ $@"<p>Beste {accountantName},</p>
             string encodedZipResult = WebUtility.HtmlEncode(zipResult ?? string.Empty);
 
             return
-$@"<p>Beste {companyName},</p>
-
-        <p>De map werd met succes gezipt naar Marnt Cloud.</p>
+$@"<p>De map {companyName} werd met succes gezipt naar de locatie van uw voorkeur.</p>
 
         <ul>
           <li><strong>Bronmap:</strong> {encodedSourceFolderPath}</li>
-          <li><strong>Doelmap:</strong> {encodedCloudFolderPath}</li>
-          <li><strong>Resultaat:</strong> {encodedZipResult}</li>
+          <li><strong>Doelmap:</strong> {encodedCloudFolderPath}</li>          
           <li><strong>Tijdstip:</strong> {DateTime.Now:dd/MM/yyyy HH:mm:ss}</li>
         </ul>
+        
+        <p><strong>Resultaat:</strong><br>{encodedZipResult}</p>
+        <p><strong>Vsoft 1985</strong></p>
 
-        <p>Met vriendelijke groeten,<br>
-        <strong>MarSync</strong></p>";
+        <small>Dit mailbericht wordt geactiveerd na een succesvolle zip backup 
+            (melding aan de beheerder van dit bedrijf en kopij aan Vsoft 1985). 
+            U kan deze berichtgeving aan- of uitschakelen via Instellingen in MarSync.</small>";
         }
 
         private static string BuildBadRequestHtmlBody(

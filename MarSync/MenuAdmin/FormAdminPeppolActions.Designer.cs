@@ -32,6 +32,8 @@
             this.ButtonClose = new System.Windows.Forms.Button();
             this.TabControlVariousActions = new System.Windows.Forms.TabControl();
             this.TabActions = new System.Windows.Forms.TabPage();
+            this.TextBoxName = new System.Windows.Forms.TextBox();
+            this.label14 = new System.Windows.Forms.Label();
             this.DetectorTest3 = new System.Windows.Forms.Button();
             this.DetectorTest2 = new System.Windows.Forms.Button();
             this.DetectorTest1 = new System.Windows.Forms.Button();
@@ -94,8 +96,6 @@
             this.ButtonEntityNew = new System.Windows.Forms.Button();
             this.StatusStrip = new System.Windows.Forms.StatusStrip();
             this.ToolStripStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.TextBoxName = new System.Windows.Forms.TextBox();
-            this.label14 = new System.Windows.Forms.Label();
             this.TabControlVariousActions.SuspendLayout();
             this.TabActions.SuspendLayout();
             this.TabNotifications.SuspendLayout();
@@ -164,6 +164,22 @@
             this.TabActions.TabIndex = 0;
             this.TabActions.Text = "Opzoekingen";
             this.TabActions.UseVisualStyleBackColor = true;
+            // 
+            // TextBoxName
+            // 
+            this.TextBoxName.Location = new System.Drawing.Point(103, 65);
+            this.TextBoxName.Name = "TextBoxName";
+            this.TextBoxName.Size = new System.Drawing.Size(347, 20);
+            this.TextBoxName.TabIndex = 28;
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Location = new System.Drawing.Point(19, 68);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(35, 13);
+            this.label14.TabIndex = 27;
+            this.label14.Text = "Name";
             // 
             // DetectorTest3
             // 
@@ -692,7 +708,6 @@
             // 
             this.TextBoxCompanyName.Location = new System.Drawing.Point(195, 32);
             this.TextBoxCompanyName.Name = "TextBoxCompanyName";
-            this.TextBoxCompanyName.ReadOnly = true;
             this.TextBoxCompanyName.Size = new System.Drawing.Size(429, 20);
             this.TextBoxCompanyName.TabIndex = 6;
             // 
@@ -742,7 +757,6 @@
             // 
             // ButtonEntityNew
             // 
-            this.ButtonEntityNew.Enabled = false;
             this.ButtonEntityNew.Location = new System.Drawing.Point(493, 240);
             this.ButtonEntityNew.Name = "ButtonEntityNew";
             this.ButtonEntityNew.Size = new System.Drawing.Size(131, 27);
@@ -766,22 +780,6 @@
             this.ToolStripStatusLabel.Name = "ToolStripStatusLabel";
             this.ToolStripStatusLabel.Size = new System.Drawing.Size(39, 17);
             this.ToolStripStatusLabel.Text = "Ready";
-            // 
-            // TextBoxName
-            // 
-            this.TextBoxName.Location = new System.Drawing.Point(103, 65);
-            this.TextBoxName.Name = "TextBoxName";
-            this.TextBoxName.Size = new System.Drawing.Size(347, 20);
-            this.TextBoxName.TabIndex = 28;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(19, 68);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(35, 13);
-            this.label14.TabIndex = 27;
-            this.label14.Text = "Name";
             // 
             // FormAdminPeppolActions
             // 
